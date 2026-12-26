@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phone to Chromebook video</title>
+<style>
+body{margin:0 auto;max-width:720px;padding:20px;font-family:system-ui,sans-serif;background:#10243a;color:#eef6ff}
+button,.pick{display:block;width:100%;margin:8px 0;padding:16px;font:inherit;font-weight:700;border:0;border-radius:8px;background:#ffd23f;color:#10243a;cursor:pointer;box-sizing:border-box;text-align:center}
+video{width:100%;background:#000;border-radius:8px}#qr{background:#fff;padding:16px;display:none;text-align:center}#qr img{width:100%;max-width:360px;image-rendering:pixelated}#cam{max-width:320px;display:none;margin:8px auto}
+[hidden]{display:none!important}
+</style></head><body>
+<h1>Phone video on Chromebook</h1>
+<p id="msg" role="status">Which device is this?</p>
+<div id="start"><button id="isPhone">This is the phone</button><button id="isBook">This is the Chromebook</button></div>
+<div id="qr"></div><video id="cam" muted playsinline></video>
+<button id="next" hidden>Scan the phone's code</button>
+<label class="pick" id="pick" hidden>Share videos<input type="file" accept="video/*" multiple hidden id="files"></label>
+<video id="player" controls playsinline hidden></video><div id="list"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" crossorigin="anonymous"></script>
+<script src="app.js"></script></body></html>
