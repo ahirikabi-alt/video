@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hotspot Share</title>
+<style>
+body{margin:0 auto;max-width:760px;padding:16px;font-family:system-ui,sans-serif;background:#0f1e33;color:#eef5ff}
+h1{font-size:1.5rem}h2{font-size:1.05rem;margin-top:28px}
+button,.pick{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:16px;font:700 1rem system-ui;text-align:center;border:0;border-radius:12px;background:#ffcc33;color:#0f1e33;cursor:pointer}
+.quiet{background:#29405f;color:#eef5ff}:focus-visible,.pick:focus-within{outline:3px solid #fff}
+.row{background:#1a2e4a;border-radius:12px;padding:12px;margin:8px 0;overflow-wrap:anywhere}.row div{display:flex;gap:8px}.row button{margin:8px 0 0;padding:12px}
+video{width:100%;background:#000;border-radius:12px}input[type=file]{position:absolute;opacity:0;width:1px}
+#pair{position:fixed;inset:0;background:#fff;color:#000;overflow:auto;padding:12px;text-align:center;z-index:2}
+#qr img{width:min(70vw,45vh,260px);image-rendering:pixelated}#cam{max-width:min(92vw,320px);max-height:40vh}
+#black{position:fixed;inset:0;background:#000;color:#333;z-index:3;display:flex;align-items:center;justify-content:center}
+[hidden]{display:none!important}
+</style></head><body>
+<h1>Hotspot Share</h1>
+<p id="msg" role="status">Connect the Chromebook to the phone’s hotspot, then choose this device.</p>
+<div id="start"><button id="isPhone">📱 This is the phone</button><button id="isBook">💻 This is the Chromebook</button></div>
+<div id="pair" hidden><p id="hint"></p><div id="qr"></div><video id="cam" muted playsinline hidden></video><button class="quiet" onclick="location.reload()">Cancel</button></div>
+<main id="main" hidden>
+<video id="player" controls playsinline hidden></video>
+<label class="pick">➕ Share files, photos or videos<input type="file" multiple id="files"></label>
+<button class="quiet" id="dim">🌙 Black screen</button>
+<h2>From the other device</h2><div id="list">Nothing shared yet.</div>
+<h2>Shared from this device</h2><div id="mine">Nothing yet.</div>
+</main>
+<div id="black" hidden>Double tap to return</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" crossorigin="anonymous"></script>
+<script src="app.js"></script></body></html>
